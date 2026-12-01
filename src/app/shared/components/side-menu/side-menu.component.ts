@@ -18,6 +18,7 @@ export class SideMenuComponent {
     {title: 'Basicos', route: './reactive/basic'},
     {title: 'Dinámicos', route: './reactive/dynamic'},
     {title: 'Switches', route: './reactive/switches'},
+    {title: 'Selectores', route: './reactive/selectors'},
   ]
   
   public authMenu: MenuItem[] = [

@@ -1,0 +1,101 @@
+<div class="reactive-container">
+    <div class="page-header">
+        <h2>Selectores <small>Anidados</small></h2>
+        <p>Selección dinámica de continentes, países y países adyacentes según las opciones seleccionadas.</p>
+    </div>
+
+    <div class="form-card">
+        <form [formGroup]="myForm" autocomplete="off">
+            <!-- Región -->
+            <div class="row mb-3">
+                <div class="col">
+                    <label class="form-label">Continente</label>
+                    <select
+                        class="form-control"
+                        formControlName="region"
+                    >
+                        <option value="">-- Seleccioná un continente --</option>
+                        @for (region of regions; track $index) {
+                            <option [value]="region">{{ region }}</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </form>
+
+        @if(countriesByRegion().length) {
+            <form [formGroup]="myForm" autocomplete="off">
+                <!-- Pais -->
+                <div class="row mb-3">
+                    <div class="col">
+                        <label class="form-label">Países</label>
+                        <select
+                            class="form-control"
+                            formControlName="country"
+                        >
+                            <option value="">-- Seleccioná un país --</option>
+                            @for (country of countriesByRegion(); track $index) {
+                                <option [value]="country.alpha_3">{{ country.name }}</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </form>
+        }
+
+        @if(countriesByRegion().length) {
+            <form [formGroup]="myForm" autocomplete="off">
+                <!-- Pais -->
+                <div class="row mb-3">
+                    <div class="col">
+                        <label class="form-label">Bordes</label>
+                        <select
+                            class="form-control"
+                            formControlName="borders"
+                        >
+                            <option value="">-- Seleccioná un país adyacente --</option>
+                            @for (country of countryBorders(); track $index) {
+                                <option [value]="country.alpha_3">{{ country.name }}</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </form>
+        }
+    </div>
+
+    <!-- Información del formulario -->
+    <div class="table-responsive">
+        <table class="table modern-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Propiedad</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Estado - Valid</td>
+                    <td>{{ myForm.valid | json }}</td>
+                </tr>
+
+                <tr>
+                    <td>Estado - Pristine</td>
+                    <td>{{ myForm.pristine | json }}</td>
+                </tr>
+
+                <tr>
+                    <td>Estado - Touched</td>
+                    <td>{{ myForm.touched | json }}</td>
+                </tr>
+
+                <tr>
+                    <td>Valores del formulario - Value</td>
+                    <td><code>{{ myForm.value | json }}</code></td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
